@@ -46,11 +46,6 @@ export const content = {
         para: "Page layouts like the menus and sign-in pages in this CSS Lab, made to work on phones and computers.",
         logo: "/images/logo2.png",
       },
-      {
-        title: "PhotoShop Editing",
-        para: "Sample text: editing pictures for web pages.",
-        logo: "/images/logo3.png",
-      },
     ],
   },
   Hireme: {

@@ -10,18 +10,18 @@ import { AiFillCloseCircle } from "react-icons/ai";
 if (typeof window !== "undefined") Modal.setAppElement("#__next");
 
 const data = [
-  { id: 1, name: "Student 1", fatherName: "Parent 1", address: "Sample City", class: "26", status: "", rollNo: "01" },
-  { id: 2, name: "Student 2", fatherName: "Parent 2", address: "Sample City", class: "26", status: "", rollNo: "02" },
-  { id: 3, name: "Student 3", fatherName: "Parent 3", address: "Sample City", class: "26", status: "", rollNo: "03" },
-  { id: 5, name: "Student 4", fatherName: "Parent 4", address: "Sample City", class: "26", status: "", rollNo: "04" },
-  { id: 6, name: "Student 5", fatherName: "Parent 5", address: "Sample City", class: "26", status: "", rollNo: "05" },
-  { id: 7, name: "Student 6", fatherName: "Parent 6", address: "Sample City", class: "26", status: "", rollNo: "06" },
-  { id: 8, name: "Student 7", fatherName: "Parent 7", address: "Sample City", class: "26", status: "", rollNo: "07" },
-  { id: 9, name: "Student 8", fatherName: "Parent 8", address: "Sample City", class: "26", status: "", rollNo: "08" },
-  { id: 10, name: "Student 9", fatherName: "Parent 9", address: "Sample City", class: "26", status: "", rollNo: "09" },
-  { id: 11, name: "Student 10", fatherName: "Parent 10", address: "Sample City", class: "26", status: "", rollNo: "10" },
-  { id: 12, name: "Student 11", fatherName: "Parent 11", address: "Sample City", class: "26", status: "", rollNo: "11" },
-  { id: 13, name: "Student 12", fatherName: "Parent 12", address: "Sample City", class: "26", status: "", rollNo: "12" },
+  { id: 1, name: "Student 1", fatherName: "Parent 1", address: "Sample City", class: "26", status: "Active", rollNo: "01" },
+  { id: 2, name: "Student 2", fatherName: "Parent 2", address: "Sample City", class: "26", status: "Active", rollNo: "02" },
+  { id: 3, name: "Student 3", fatherName: "Parent 3", address: "Sample City", class: "26", status: "Active", rollNo: "03" },
+  { id: 5, name: "Student 4", fatherName: "Parent 4", address: "Sample City", class: "26", status: "Active", rollNo: "04" },
+  { id: 6, name: "Student 5", fatherName: "Parent 5", address: "Sample City", class: "26", status: "Active", rollNo: "05" },
+  { id: 7, name: "Student 6", fatherName: "Parent 6", address: "Sample City", class: "26", status: "Active", rollNo: "06" },
+  { id: 8, name: "Student 7", fatherName: "Parent 7", address: "Sample City", class: "26", status: "Active", rollNo: "07" },
+  { id: 9, name: "Student 8", fatherName: "Parent 8", address: "Sample City", class: "26", status: "Active", rollNo: "08" },
+  { id: 10, name: "Student 9", fatherName: "Parent 9", address: "Sample City", class: "26", status: "Active", rollNo: "09" },
+  { id: 11, name: "Student 10", fatherName: "Parent 10", address: "Sample City", class: "26", status: "Active", rollNo: "10" },
+  { id: 12, name: "Student 11", fatherName: "Parent 11", address: "Sample City", class: "26", status: "Active", rollNo: "11" },
+  { id: 13, name: "Student 12", fatherName: "Parent 12", address: "Sample City", class: "26", status: "Active", rollNo: "12" },
 ];
 
 const fields = [

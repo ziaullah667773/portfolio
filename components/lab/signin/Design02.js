@@ -57,8 +57,8 @@ const Design02 = () => {
     >
       <Nav4 onLogin={() => setOpen(true)} open={open} />
       <div className="flex flex-col lg:flex-row justify-center items-center mt-8 px-4">
-        <div className="text bg-black lg:mr-4 mb-4 h-[400px] w-[500px] text-white flex  rounded-lg">
-          <span className="first-text text-[40px]">I&apos;m a</span>
+        <div className="text lg:mr-4 mb-4 w-[500px] text-white flex">
+          <span className="first-text text-[40px] whitespace-nowrap shrink-0">I&apos;m a</span>
           <ul className="sec-text text-[40px] text-[#0ef] px-[20px]">
             <li><span>Frontend Developer</span></li>
             <li><span>Freelancer</span></li>

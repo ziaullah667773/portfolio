@@ -493,18 +493,32 @@
     filter:hue-rotate(360deg);
   }
 }
+/* Fixed in 2026: the letters used to be hidden by a black block, which only worked on a
+   black box. Now the word itself is clipped and revealed in the same steps, and the moving
+   2px line (the caret) is drawn in cyan, so the page background shows through. */
 .sec-text li span{
   position:relative;
+  display:inline-block;
+  white-space:nowrap;
+  animation:reveal 1.3s steps(18) infinite alternate;
 }
 .sec-text li span::before{
   content:"";
   position:absolute;
   left:0;
-  width:360px;
+  width:2px;
   height:90px;
-  background:black;
-  border-left:2px solid #0ef;
+  background:#0ef;
   animation:typing 1.3s steps(18) infinite alternate;
+}
+/* The visible part always ends at the right edge of the caret (same timing as typing). */
+@keyframes reveal{
+  0%{
+    clip-path:inset(-20px calc(100% - 2px) -20px -20px);
+  }
+  100%{
+    clip-path:inset(-20px -37px -20px -20px);
+  }
 }
 @keyframes typing{
   100%{
