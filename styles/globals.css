@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { @apply scroll-smooth; scroll-padding-top: 80px; color-scheme: dark; }
+body { @apply bg-gray-800 text-gray-200 font-sans text-[17px] leading-7; }
+::selection { @apply bg-cyan-700 text-white; }
+a:focus-visible, button:focus-visible { @apply outline outline-2 outline-offset-4 outline-cyan-300; }
+
+@layer components {
+  .btn-primary { @apply inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-cyan-700 text-white font-semibold hover:bg-cyan-600 transition-colors; }
+  .btn-outline { @apply inline-flex items-center justify-center min-h-[48px] px-6 rounded-full border-2 border-cyan-500 text-white font-semibold hover:bg-cyan-700 transition-colors; }
+  .wrap { @apply max-w-6xl mx-auto px-5; }
+  .map { @apply w-full max-w-md mx-auto; }
+  .map text { fill: #fff; font: 700 16px "Figtree Variable", system-ui, sans-serif; text-anchor: middle; }
+  .map path { fill: none; stroke-width: 10; stroke-linejoin: round; stroke-linecap: round; }
+  .map circle, .map rect { fill: #1f2937; stroke: #fff; stroke-width: 4; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* Stock demo: short highlight when the number changes. */
+@keyframes stock-flash { from { background-color: rgba(34, 211, 238, 0.35); } to { background-color: transparent; } }
+.stock-flash { animation: stock-flash 0.6s ease-out; }
+@media (prefers-reduced-motion: reduce) { .stock-flash { animation: none; } }
+
+/* Fade-up on scroll (see components/useReveal.js). JavaScript adds these classes
+   only to sections below the screen, so without JavaScript everything is visible. */
+.reveal { transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.reveal-hidden { opacity: 0; transform: translateY(24px); }
+@media (prefers-reduced-motion: reduce) { .reveal-hidden { opacity: 1; transform: none; } }
