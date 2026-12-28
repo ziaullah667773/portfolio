@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Heading from "./Heading";
 import ShopMap from "./ShopMap";
-import { dracarys, websites } from "../data/portfolio";
+import { dracarys, websites, profile } from "../data/portfolio";
+import { lab } from "../data/lab";
 
 function Tags({ items }) {
   return (
@@ -44,6 +45,17 @@ export default function Projects() {
             </article>
           ))}
         </div>
+
+        {/* Optional CSS Lab card: shown only when profile.showLab is true */}
+        {profile.showLab && (
+          <article className="mt-8 flex flex-col sm:flex-row sm:items-center gap-5 bg-gray-900 rounded-2xl p-6 md:p-8">
+            <div className="flex-1">
+              <h3 className="text-2xl font-semibold text-white">{lab.title}</h3>
+              <p className="mt-2">{lab.card}</p>
+            </div>
+            <Link href="/css-lab" className="btn-outline self-start sm:self-center">Open CSS Lab</Link>
+          </article>
+        )}
       </div>
     </section>
   );

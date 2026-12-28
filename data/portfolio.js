@@ -14,6 +14,8 @@ export const profile = {
   cv: "",
   // The live address of the site, used for sharing links (Open Graph).
   siteUrl: "https://portfolios-azure.vercel.app",
+  // true = show a "CSS Lab" card at the end of the Projects section on the home page.
+  showLab: false,
 };
 
 export const about = [
