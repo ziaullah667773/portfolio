@@ -17,8 +17,8 @@ export const designs = [
   { slug: "dropdown-button", name: "Dropdown button", text: "A button whose arrow turns and whose items slide in.", ready: false },
   { slug: "mega-menu", name: "Mega menu", text: "A large menu with link groups, open on hover on desktop and on tap on mobile.", ready: false },
   // Group 2: sign-in pages
-  { slug: "sunset-sign-in", name: "Sunset sign-in", text: "A sign-in and sign-up page.", ready: false },
-  { slug: "glass-sign-in", name: "Glass sign-in", text: "A sign-in form with a glass effect.", ready: false },
+  { slug: "sunset-sign-in", name: "Sunset sign-in", text: "A blurred sign-in box over a sunset gradient that slides to a sign-up form.", ready: false },
+  { slug: "glass-sign-in", name: "Glass sign-in", text: "A glass sign-in box that opens from the Login button, next to a typing text effect.", ready: false },
   // Group 3: full pages
   { slug: "school-dashboard", name: "School dashboard", text: "A dashboard for a school management system.", ready: false },
   { slug: "light-portfolio", name: "Light portfolio", text: "A light portfolio page.", ready: false },
