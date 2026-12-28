@@ -351,7 +351,7 @@
  @apply text-lg
 }
 
-/* Old lines 58-212, unchanged. */
+/* Old lines 58-212. Rules marked "Fixed in 2026" were changed. */
  .nav a{
   position:relative;
  }
@@ -370,7 +370,8 @@
   
     /* Other styles */
   }
-  .nav a:hover::after{
+  /* Fixed in 2026: keyboard focus shows the line too. */
+  .nav a:is(:hover,:focus-visible)::after{
     transform:translateY(0);
     opacity:1;
   }
@@ -391,7 +392,8 @@
     transition:transform .5s;
 
   }
-  .nav4 a:hover::after{
+  /* Fixed in 2026: keyboard focus shows the line too. */
+  .nav4 a:is(:hover,:focus-visible)::after{
     transform-origin:left;
     transform:scaleX(1);
   }
@@ -407,6 +409,7 @@
   .input{
    position:relative;
    width:340px;
+   max-width:100%; /* Fixed in 2026: fits a phone */
    height:40px;
    border-bottom:2px solid #e4e4e4;
    margin:30px 0;
@@ -455,7 +458,7 @@
   transition-delay:.7s;
 }
 .logreg-box.active .form-box.login{
-  transform:translateX(430px);
+  transform:translateX(100%); /* Fixed in 2026: was 430px, which left a gap on wide screens */
   transition-delay:0s;
 }
 .logreg-box.active .form-box.register{
@@ -463,8 +466,10 @@
   transition-delay:0.7s;
 }
 /* animated text */
-.text{
-
+/* Fixed in 2026: on a phone the whole text box is drawn smaller, so the typing effect keeps
+   its pixel sizes and still fits. */
+@media (max-width: 560px){
+  .text{ zoom:.62; }
 }
 .text .sec-text{
   text-shadow:0 0 10px #0ef;

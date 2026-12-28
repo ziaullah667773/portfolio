@@ -37,44 +37,44 @@ Line numbers are in the copied files (they match the originals unless a note say
 - [x] `styles/lab.css`, line 294: `.box{}` is an empty rule.
 
 ### Mega menu (`/css-lab/mega-menu`)
-- [ ] `components/lab/menus/NavLinks.js`, lines 17, 41, 78: menu headings are `<h1>`, so the page has many `h1` elements.
-- [ ] `components/lab/menus/NavLinks.js`, lines 55, 101: `<li>` has no parent `<ul>` (invalid HTML), so bullets show in the desktop panel.
-- [ ] `components/lab/menus/NavLinks.js`, lines 17, 78: the clickable headings cannot be reached with the keyboard.
-- [ ] `components/lab/menus/NavLinks.js`, line 34: the desktop panel opens on hover only, not with the keyboard.
+- [x] `components/lab/menus/NavLinks.js`, lines 17, 41, 78: menu headings are `<h1>`, so the page has many `h1` elements.
+- [x] `components/lab/menus/NavLinks.js`, lines 55, 101: `<li>` has no parent `<ul>` (invalid HTML), so bullets show in the desktop panel.
+- [x] `components/lab/menus/NavLinks.js`, lines 17, 78: the clickable headings cannot be reached with the keyboard.
+- [x] `components/lab/menus/NavLinks.js`, line 34: the desktop panel opens on hover only, not with the keyboard.
 
 ### All Group 1 pages
-- [ ] `pages/css-lab/*.js` (wrappers copied from my old pages): `top-[12rem]` does nothing, because the element has no `position`.
+- [ ] `pages/css-lab/*.js` (wrappers copied from my old pages): `top-[12rem]` does nothing, because the element has no `position`. (Removed in 2026 everywhere except the icon menu and dropdown select pages, which were left unchanged on purpose.)
 
 ## Group 2: sign-in pages
 
 ### Sunset sign-in (`/css-lab/sunset-sign-in`)
-- [ ] `components/lab/signin/SignupSignin.js`, lines 26–31: the cleanup removes a new function, so no listener is really removed; the Sign In link listener (line 22) is never removed.
-- [ ] `components/lab/signin/SignupSignin.js`, line 42: typo `bg-transperant`, so this class does nothing.
-- [ ] `components/lab/signin/SignupSignin.js`, lines 73 and 130: two inputs with `id="email"`; lines 82 and 139: two inputs with `id="password"`. The Sign Up labels point to the Sign In fields.
-- [ ] `components/lab/signin/SignupSignin.js`, lines 88 and 145: `<label htmlFor="">` is empty.
-- [ ] `components/lab/signin/SignupSignin.js`, line 103: "Don`&apos;t" shows a stray backtick on the page ("Don`'t").
-- [ ] `components/lab/signin/SignupSignin.js`, lines 105 and 158: the switch links use `href="#"`.
-- [ ] `components/lab/signin/SignupSignin.js`, lines 67 and 115: `<form action="">`, so pressing Sign In or Sign Up reloads the page.
-- [ ] `components/lab/signin/SignupSignin.js`, line 114: the Sign Up form is hidden with a fixed `translate-x-[430px]`; on wide screens it peeks out next to Sign In (69px at 1600px wide, 170px at 1920px).
-- [ ] `components/lab/signin/SignupSignin.js`, lines 39 and 42: fixed `h-[550px]` and `p-[80px]`; at 375px the text overlaps and the form is cut off.
-- [ ] `components/lab/signin/SignupSignin.js`, lines 54–55: "Lorem ipsum" placeholder text.
-- [ ] `components/lab/signin/Nav3.js`, lines 23–35: the search form has `action=""` (reloads the page) and the search input has no label.
-- [ ] `components/lab/signin/Nav3.js`, line 9: at 375px the links and the 250px search box do not fit; the search box is cut off.
-- [ ] `components/lab/signin/Content.js`, lines 1–9: eight icons are imported and never used.
+- [x] `components/lab/signin/SignupSignin.js`, lines 26–31: the cleanup removes a new function, so no listener is really removed; the Sign In link listener (line 22) is never removed.
+- [x] `components/lab/signin/SignupSignin.js`, line 42: typo `bg-transperant`, so this class does nothing.
+- [x] `components/lab/signin/SignupSignin.js`, lines 73 and 130: two inputs with `id="email"`; lines 82 and 139: two inputs with `id="password"`. The Sign Up labels point to the Sign In fields.
+- [x] `components/lab/signin/SignupSignin.js`, lines 88 and 145: `<label htmlFor="">` is empty.
+- [x] `components/lab/signin/SignupSignin.js`, line 103: "Don`&apos;t" shows a stray backtick on the page ("Don`'t").
+- [x] `components/lab/signin/SignupSignin.js`, lines 105 and 158: the switch links use `href="#"`.
+- [x] `components/lab/signin/SignupSignin.js`, lines 67 and 115: `<form action="">`, so pressing Sign In or Sign Up reloads the page.
+- [x] `components/lab/signin/SignupSignin.js`, line 114: the Sign Up form is hidden with a fixed `translate-x-[430px]`; on wide screens it peeks out next to Sign In (69px at 1600px wide, 170px at 1920px).
+- [x] `components/lab/signin/SignupSignin.js`, lines 39 and 42: fixed `h-[550px]` and `p-[80px]`; at 375px the text overlaps and the form is cut off.
+- [x] `components/lab/signin/SignupSignin.js`, lines 54–55: "Lorem ipsum" placeholder text.
+- [x] `components/lab/signin/Nav3.js`, lines 23–35: the search form has `action=""` (reloads the page) and the search input has no label.
+- [x] `components/lab/signin/Nav3.js`, line 9: at 375px the links and the 250px search box do not fit; the search box is cut off.
+- [x] `components/lab/signin/Content.js`, lines 1–9: eight icons are imported and never used.
 
 ### Glass sign-in (`/css-lab/glass-sign-in`)
-- [ ] `components/lab/signin/Design02.js`, line 6: `AiFillInstagram` is imported and never used.
-- [ ] `components/lab/signin/Design02.js`, lines 30–33: `checkboxLabel`, `forgotPasswordLabel`, `submitLabel` and `registerLabel` are defined but the form uses fixed text instead.
-- [ ] `components/lab/signin/Design02.js`, lines 55–60: the cleanup removes a new function, so no listener is really removed; the Sign In and close listeners (lines 47–52) are never removed.
-- [ ] `components/lab/signin/Design02.js`, lines 92, 136, 145, 154: the inputs have no `placeholder`, so the `:not(:placeholder-shown)` rule always matches and the labels always sit above the line, even when the field is empty.
-- [ ] `components/lab/signin/Design02.js`, lines 92 and 145–154: the ids `email` and `password` are used twice (Sign In and Sign Up).
-- [ ] `components/lab/signin/Design02.js`, lines 101 and 160: `<label htmlFor="">` is empty.
-- [ ] `components/lab/signin/Design02.js`, lines 104, 118, 173: links use `href="#login"` and `href="#"`.
-- [ ] `components/lab/signin/Design02.js`, lines 84 and 130: `<form action="">`, so pressing Sign In or Sign Up reloads the page.
-- [ ] `components/lab/signin/Design02.js`, line 64: `mt-20` (space for my old fixed navbar) leaves an empty band above the design.
-- [ ] `components/lab/signin/Design02.js`, lines 69 and 77: fixed widths 500px + 400px side by side; below about 920px the black box is cut off on the left and "I'm a" breaks onto two lines.
-- [ ] `components/lab/signin/Nav4.js`, lines 6–18: the Login button listener is never removed (no cleanup).
-- [ ] `components/lab/signin/Nav4.js`, line 20: fixed `px-[100px]`; at 375px the links overflow and the Login button overlaps "Logo".
+- [x] `components/lab/signin/Design02.js`, line 6: `AiFillInstagram` is imported and never used.
+- [x] `components/lab/signin/Design02.js`, lines 30–33: `checkboxLabel`, `forgotPasswordLabel`, `submitLabel` and `registerLabel` are defined but the form uses fixed text instead.
+- [x] `components/lab/signin/Design02.js`, lines 55–60: the cleanup removes a new function, so no listener is really removed; the Sign In and close listeners (lines 47–52) are never removed.
+- [x] `components/lab/signin/Design02.js`, lines 92, 136, 145, 154: the inputs have no `placeholder`, so the `:not(:placeholder-shown)` rule always matches and the labels always sit above the line, even when the field is empty.
+- [x] `components/lab/signin/Design02.js`, lines 92 and 145–154: the ids `email` and `password` are used twice (Sign In and Sign Up).
+- [x] `components/lab/signin/Design02.js`, lines 101 and 160: `<label htmlFor="">` is empty.
+- [x] `components/lab/signin/Design02.js`, lines 104, 118, 173: links use `href="#login"` and `href="#"`.
+- [x] `components/lab/signin/Design02.js`, lines 84 and 130: `<form action="">`, so pressing Sign In or Sign Up reloads the page.
+- [x] `components/lab/signin/Design02.js`, line 64: `mt-20` (space for my old fixed navbar) leaves an empty band above the design.
+- [x] `components/lab/signin/Design02.js`, lines 69 and 77: fixed widths 500px + 400px side by side; below about 920px the black box is cut off on the left and "I'm a" breaks onto two lines.
+- [x] `components/lab/signin/Nav4.js`, lines 6–18: the Login button listener is never removed (no cleanup).
+- [x] `components/lab/signin/Nav4.js`, line 20: fixed `px-[100px]`; at 375px the links overflow and the Login button overlaps "Logo".
 
 ## Group 3: full pages
 

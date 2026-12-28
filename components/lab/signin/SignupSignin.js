@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useState } from "react";
 import { DiCodeigniter } from "react-icons/di";
 import {
   FaFacebookSquare,
@@ -10,38 +10,31 @@ import { AiFillInstagram } from "react-icons/ai";
 import { HiLockClosed } from "react-icons/hi";
 import { GrMail } from "react-icons/gr";
 
+// Fixed in 2026: React state switches the forms (no DOM listeners left behind), the forms
+// are a demo and send nothing, every field has its own id, the hidden form cannot be
+// reached with Tab, the Sign Up form no longer peeks out on wide screens, and the box
+// stacks on a phone.
+const DEMO = "Demo only: nothing is sent or saved.";
+const switchBtn = "font-[600] hover:underline";
+
 const SignupSignin = () => {
-  useEffect(() => {
-    const logregBox = document.querySelector(".logreg-box");
-    const loginLink = document.querySelector(".login-link");
-    const registerLink = document.querySelector(".register-link");
-
-    registerLink.addEventListener("click", () => {
-      logregBox.classList.add("active");
-    });
-    loginLink.addEventListener("click", () => {
-      logregBox.classList.remove("active");
-    });
-
-    return () => {
-      // Clean up the event listener on unmount
-      registerLink.removeEventListener("click", () => {
-        logregBox.classList.add("active");
-      });
-    };
-  }, []);
+  const [register, setRegister] = useState(false);
+  const [note, setNote] = useState(DEMO);
+  const demoSubmit = (e) => { e.preventDefault(); setNote("Demo only: nothing was sent."); };
+  const show = (toRegister) => { setRegister(toRegister); setNote(DEMO); };
   return (
     <section
-      className="min-h-screen pt-5  relative bg-cover bg-center backdrop"
+      id="lab-demo"
+      className="min-h-screen pt-5 pb-8 lg:pb-0 relative bg-cover bg-center backdrop"
       style={{ backgroundImage: `linear-gradient(160deg, #2e1065 0%, #9f1239 55%, #c2410c 100%)` }}
     >
       <div
-        className="absolute flex top-1/2 left-1/2 w-[75%] h-[550px] rounded-[10px] bg-cover bg-center transform -translate-x-1/2 -translate-y-1/2 "
+        className="relative mx-auto my-6 lg:my-0 flex flex-col lg:flex-row w-[92%] lg:absolute lg:top-1/2 lg:left-1/2 lg:w-[75%] lg:h-[550px] rounded-[10px] bg-cover bg-center lg:transform lg:-translate-x-1/2 lg:-translate-y-1/2 "
         style={{ backgroundImage: `linear-gradient(160deg, #2e1065 0%, #9f1239 55%, #c2410c 100%)` }}
       >
-        <div className="w-[58%] h-full bg-transperant p-[80px] flex flex-col justify-between text-slate-200">
+        <div className="lg:w-[58%] lg:h-full bg-transparent p-6 sm:p-10 lg:p-[80px] flex flex-col gap-8 justify-between text-slate-200">
           <h2 className="flex text-[30px]">
-            <DiCodeigniter />
+            <DiCodeigniter aria-hidden="true" />
             Code
           </h2>
 
@@ -51,10 +44,10 @@ const SignupSignin = () => {
               <br /> <span className="text-[25px]">To Our Website</span>
             </h2>
             <p className="text-[16px] my-[20px]">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora
-              laborum ea reprehenderit.{" "}
+              A sign-in page I designed in 2023. Switch between Sign In and Sign Up to see
+              the forms slide.
             </p>
-            <div className="flex text-[22px] gap-3 transition duration-200">
+            <div className="flex text-[22px] gap-3 transition duration-200" aria-hidden="true">
               <FaFacebookSquare className="hover:transform hover:scale-125" />
               <FaLinkedin className="hover:transform hover:scale-125" />
               <AiFillInstagram className="hover:transform hover:scale-125" />
@@ -62,35 +55,35 @@ const SignupSignin = () => {
             </div>
           </div>
         </div>
-        <div className="w-[42%] h-full relative logreg-box overflow-hidden">
-          <div className="absolute flex items-center justify-center bg-transparent w-full h-full backdrop-blur-[20px] rounded-tr-[10px] rounded-br-[10px] text-[#e4e4e4] form-box login">
-            <form action="">
+        <div className={`lg:w-[42%] h-[520px] lg:h-full relative logreg-box overflow-hidden ${register ? "active" : ""}`}>
+          <div inert={register} className="absolute flex items-center justify-center bg-transparent w-full h-full backdrop-blur-[20px] rounded-[10px] lg:rounded-none lg:rounded-tr-[10px] lg:rounded-br-[10px] text-[#e4e4e4] form-box login">
+            <form onSubmit={demoSubmit} className="w-full max-w-[340px] px-4 sm:px-0">
               <h2 className="text-[32px] font-medium text-center">Sign In</h2>
               <div className=" input">
-                <span className="icon">
+                <span className="icon" aria-hidden="true">
                   <GrMail />
                 </span>
-                <input type="email" id="email" className="" placeholder=" " />
-                <label htmlFor="email" className="">
+                <input type="email" id="signin-email" className="" placeholder=" " />
+                <label htmlFor="signin-email" className="">
                   Email
                 </label>
               </div>
               <div className=" input">
-                <span className="icon">
+                <span className="icon" aria-hidden="true">
                   <HiLockClosed />
                 </span>
-                <input type="password" id="password" className="" placeholder=" " />
-                <label htmlFor="password" className="">
+                <input type="password" id="signin-password" className="" placeholder=" " />
+                <label htmlFor="signin-password" className="">
                   Password
                 </label>
               </div>
-              <div className="text-[14.5px] font-[500] mt-[-15px] mb-[15px] flex justify-between">
-                <label htmlFor="">
+              <div className="text-[14.5px] font-[500] mt-[-15px] mb-[15px] flex justify-between gap-3">
+                <label>
                   <input type="checkbox" /> Remember Me{" "}
                 </label>
-                <a href="#login" className="hover:underline">
+                <button type="button" onClick={() => setNote("Demo only: there is no account to reset.")} className="hover:underline">
                   Forgot password?
-                </a>
+                </button>
               </div>
               <button
                 type="submit"
@@ -98,51 +91,49 @@ const SignupSignin = () => {
               >
                 Sign In
               </button>
+              <p className="text-[13px] text-center mt-3" role="status">{!register && note}</p>
               <div className="text-[14.5px] font-[500] text-center mt-[25px]">
                 <p>
-                  Don`&apos;t have an account?{" "}
-                  <a
-                    href="#"
-                    className="font-[600] hover:underline register-link"
-                  >
+                  Don&apos;t have an account?{" "}
+                  <button type="button" onClick={() => show(true)} className={switchBtn}>
                     Sign Up
-                  </a>
+                  </button>
                 </p>
               </div>
             </form>
           </div>
-          <div className="absolute flex items-center justify-center bg-transparent w-full h-full backdrop-blur-[20px] rounded-tr-[10px] rounded-br-[10px] text-[#e4e4e4] transform translate-x-[430px] duration-500 form-box register">
-            <form action="">
+          <div inert={!register} className="absolute flex items-center justify-center bg-transparent w-full h-full backdrop-blur-[20px] rounded-[10px] lg:rounded-none lg:rounded-tr-[10px] lg:rounded-br-[10px] text-[#e4e4e4] transform translate-x-full duration-500 form-box register">
+            <form onSubmit={demoSubmit} className="w-full max-w-[340px] px-4 sm:px-0">
               <h2 className="text-[32px] font-medium text-center">Sign Up</h2>
               <div className=" input">
-                <span className="icon">
+                <span className="icon" aria-hidden="true">
                   <FaUserAlt />
                 </span>
-                <input type="text" id="name" className="" placeholder=" " />
-                <label htmlFor="name" className="">
+                <input type="text" id="signup-name" className="" placeholder=" " />
+                <label htmlFor="signup-name" className="">
                   Name
                 </label>
               </div>
               <div className=" input">
-                <span className="icon">
+                <span className="icon" aria-hidden="true">
                   <GrMail />
                 </span>
-                <input type="email" id="email" className="" placeholder=" " />
-                <label htmlFor="email" className="">
+                <input type="email" id="signup-email" className="" placeholder=" " />
+                <label htmlFor="signup-email" className="">
                   Email
                 </label>
               </div>
               <div className=" input">
-                <span className="icon">
+                <span className="icon" aria-hidden="true">
                   <HiLockClosed />
                 </span>
-                <input type="password" id="password" className="" placeholder=" " />
-                <label htmlFor="password" className="">
+                <input type="password" id="signup-password" className="" placeholder=" " />
+                <label htmlFor="signup-password" className="">
                   Password
                 </label>
               </div>
               <div className="text-[14.5px] font-[500] mt-[-15px] mb-[15px] flex justify-between">
-                <label htmlFor="">
+                <label>
                   <input type="checkbox" /> I agree to the terms & conditions{" "}
                 </label>
               </div>
@@ -152,12 +143,13 @@ const SignupSignin = () => {
               >
                 Sign Up
               </button>
+              <p className="text-[13px] text-center mt-3" role="status">{register && note}</p>
               <div className="text-[14.5px] font-[500] text-center mt-[25px]">
                 <p>
-                  Already have an account{" "}
-                  <a href="#" className="font-[600] hover:underline login-link">
+                  Already have an account?{" "}
+                  <button type="button" onClick={() => show(false)} className={switchBtn}>
                     Sign In
-                  </a>
+                  </button>
                 </p>
               </div>
             </form>
