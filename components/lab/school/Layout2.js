@@ -7,7 +7,7 @@ const Layout = ({ children }) => {
 
     return (
         <>
-            <div className=' bg-slate-50 dark:bg-slate-00  '>
+            <div className=' bg-slate-50  '>
                 <Nav2  />
                 <div className=' '>
                     {children}

@@ -1,30 +1,26 @@
 // Only the parts of old-designs/components/Content.js that Nav1, Hero, Services and Hireme use.
 // Left out: skills, Projects, Testimonials (reviews), Contact (phone and contact details), Footer.
 import { TbSmartHome } from "react-icons/tb";
-import { BiUser } from "react-icons/bi";
-import { RiServiceLine, RiProjectorLine } from "react-icons/ri";
+import { RiServiceLine } from "react-icons/ri";
 import { MdOutlinePermContactCalendar } from "react-icons/md";
 
 export const content = {
+  // Fixed in 2026: only links to sections that exist on this page, each with a name for
+  // screen readers (the old #skills, #projects and #contact sections are not part of it).
   nav: [
     {
       link: "#home",
+      label: "Home",
       icon: TbSmartHome,
     },
     {
-      link: "#skills",
-      icon: BiUser,
-    },
-    {
       link: "#services",
+      label: "Services",
       icon: RiServiceLine,
     },
     {
-      link: "#projects",
-      icon: RiProjectorLine,
-    },
-    {
-      link: "#contact",
+      link: "#hireme",
+      label: "Hire me",
       icon: MdOutlinePermContactCalendar,
     },
   ],
@@ -42,17 +38,17 @@ export const content = {
     service_content: [
       {
         title: "Web Development",
-        para: "In publishing and graphic design, Lorem ipsum is a placeholder placeholder Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document elying on mean document elying on mean",
+        para: "Websites built with HTML, CSS, Tailwind, React and Next.js.",
         logo: "/images/logo1.png",
       },
       {
         title: "ui / ux DESIGNING",
-        para: "In publishing and graphic design, Lorem ipsum is a placeholder placeholder Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document elying on mean document elying on mean",
+        para: "Page layouts like the menus and sign-in pages in this CSS Lab, made to work on phones and computers.",
         logo: "/images/logo2.png",
       },
       {
         title: "PhotoShop Editing",
-        para: "In publishing and graphic design, Lorem ipsum is a placeholder placeholder Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document elying on mean document elying on mean",
+        para: "Sample text: editing pictures for web pages.",
         logo: "/images/logo3.png",
       },
     ],
@@ -61,8 +57,7 @@ export const content = {
     title: "Hire Me",
     subtitle: "FOR YOUR PROJECTS",
     image1: "/images/zia-cutout.webp",
-    image2: "Hireme_person2",
-    para: "In publishing and graphic design, Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document elying on mean",
+    para: "Want to work together? Use the Hire Me button to go to the contact section of my portfolio.",
     btnText: "Hire Me",
   },
 };

@@ -9,10 +9,10 @@ import Students from "../../components/lab/school/Students";
 // <Layout> (old Layout2.js), which holds Nav2, the menu whose links go to #home and #students.
 export default function SchoolDashboardPage() {
   return (
-    <LabPage slug="school-dashboard">
+    <LabPage slug="school-dashboard" clip>
       <div className="bg-white text-black">
         <Layout>
-      <main className="min-h-screen top-[12rem]">
+      <main className="min-h-screen">
 
        <section className="pt-[3.5rem] ">
        <Dashboard/>

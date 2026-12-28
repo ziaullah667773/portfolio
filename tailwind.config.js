@@ -8,7 +8,12 @@ module.exports = {
     container: { center: true, padding: "4rem" },
     extend: {
       // Poppins and Paprika: old font names used by the CSS Lab light portfolio (font-Poppins, font-Paprika).
-      fontFamily: { sans: ['"Figtree Variable"', "system-ui", "sans-serif"], Poppins: "Poppins", Paprika: "Paprika" },
+      fontFamily: {
+        sans: ['"Figtree Variable"', "system-ui", "sans-serif"],
+        // Loaded with next/font on the light portfolio page only (pages/css-lab/light-portfolio.js).
+        Poppins: ["var(--font-poppins)", "Poppins", "sans-serif"],
+        Paprika: ["var(--font-paprika)", "Paprika", "serif"],
+      },
       // Old colours and gradient used by the CSS Lab school dashboard and light portfolio.
       colors: { dark_primary: "#06223F", bg_light_primary: "#F5F9FD" },
       backgroundImage: { primaryLinear: "linear-gradient(180deg, #B6CCF5 0.48%, #D5E3F1 100%)" },

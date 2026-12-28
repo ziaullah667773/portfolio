@@ -8,7 +8,10 @@ import { getDesign, lab } from "../../data/lab";
 // - .lab-stage brings back the old base text size (see styles/lab.css).
 // - Some designs are wider than a phone. overflow-x-auto lets the design scroll
 //   inside its own box, so the whole page does not scroll sideways.
-export default function LabPage({ slug, children }) {
+// - clip: for a design that fits every screen and needs position: sticky. overflow-x-clip
+//   also stops sideways scrolling, but does not make the stage a scroll box (which would
+//   stop sticky from working).
+export default function LabPage({ slug, children, clip = false }) {
   const design = getDesign(slug);
   return (
     <>
@@ -19,7 +22,7 @@ export default function LabPage({ slug, children }) {
         </Link>
       </div>
       <h1 className="sr-only">{design.name}</h1>
-      <div className="lab-stage overflow-x-auto">{children}</div>
+      <div className={`lab-stage ${clip ? "overflow-x-clip" : "overflow-x-auto"}`}>{children}</div>
     </>
   );
 }
