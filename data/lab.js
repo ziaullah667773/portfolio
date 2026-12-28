@@ -5,7 +5,7 @@ export const lab = {
   title: "CSS Lab",
   intro: "Designs I coded by hand in 2023, without AI tools, to practise CSS and React.",
   // Short text for the optional card on the home page (profile.showLab in data/portfolio.js).
-  card: "Ten small designs I coded by hand in 2023, without AI tools: menus, dropdowns, sign-in pages and full pages.",
+  card: "Small designs I coded by hand in 2023, without AI tools. More coming soon.",
 };
 
 export const designs = [
