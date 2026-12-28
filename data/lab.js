@@ -3,18 +3,18 @@
 
 export const lab = {
   title: "CSS Lab",
-  intro: "Designs I coded by hand in 2023, without AI tools, to practise CSS and React.",
+  intro: "Designs I coded by hand in 2023 to practise CSS and React. In 2026 I used an AI tool to fix bugs and phone layouts.",
   // Short text for the optional card on the home page (profile.showLab in data/portfolio.js).
-  card: "Small designs I coded by hand in 2023, without AI tools. More coming soon.",
+  card: "Small designs I coded by hand in 2023: menus, dropdowns, sign-in pages and full pages.",
 };
 
 export const designs = [
   // Group 1: menus and dropdowns
   { slug: "icon-menu", name: "Icon menu", text: "A menu bar where a round marker moves to the icon you click.", ready: true },
-  { slug: "gradient-menu", name: "Gradient menu", text: "A gradient block slides behind the link under your mouse.", ready: false },
-  { slug: "underline-menu", name: "Underline menu", text: "Links get a glowing underline when you point at them.", ready: false },
+  { slug: "gradient-menu", name: "Gradient menu", text: "A gradient block slides behind the link under your mouse.", ready: true },
+  { slug: "underline-menu", name: "Underline menu", text: "Links get a glowing underline when you point at them.", ready: true },
   { slug: "dropdown-select", name: "Dropdown select", text: "A select box whose options drop down one by one.", ready: true },
-  { slug: "dropdown-button", name: "Dropdown button", text: "A button whose arrow turns and whose items slide in.", ready: false },
+  { slug: "dropdown-button", name: "Dropdown button", text: "A button whose arrow turns and whose items slide in.", ready: true },
   { slug: "mega-menu", name: "Mega menu", text: "A large menu with link groups, open on hover on desktop and on tap on mobile.", ready: false },
   // Group 2: sign-in pages
   { slug: "sunset-sign-in", name: "Sunset sign-in", text: "A blurred sign-in box over a sunset gradient that slides to a sign-up form.", ready: false },

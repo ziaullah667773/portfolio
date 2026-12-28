@@ -5,7 +5,7 @@ import AnimatedNav from "../../components/lab/menus/AnimatedNav";
 export default function GradientMenuPage() {
   return (
     <LabPage slug="gradient-menu">
-      <main className="min-h-screen top-[12rem] bg-[#020410]" >
+      <main className="min-h-screen bg-[#020410]" >
         
        <section className="pt-[3.5rem] ">
        <AnimatedNav/>

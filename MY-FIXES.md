@@ -1,6 +1,7 @@
 # My fixes for the CSS Lab designs
 
-Bugs found in my 2023 designs. They were copied as they were, on purpose. I fix them myself.
+Bugs found in my 2023 designs. They were first copied as they were, on purpose.
+Items marked [x] were fixed in 2026 (with an AI tool), keeping the original look.
 Line numbers are in the copied files (they match the originals unless a note says otherwise).
 
 ## Group 1: menus and dropdowns
@@ -13,15 +14,15 @@ Line numbers are in the copied files (they match the originals unless a note say
 - [ ] `styles/lab.css`, line 154 (old `globals.css` line 363): typo `transltateY`, so this line is ignored.
 
 ### Gradient menu (`/css-lab/gradient-menu`)
-- [ ] `components/lab/menus/AnimatedNav.js`, line 6: `nav` is read from `content` but only used in commented-out code.
-- [ ] `components/lab/menus/AnimatedNav.js`, line 26: fixed width `w-[500px]` with centring; at 375px "Home" is cut off on the left and cannot be scrolled to.
-- [ ] `styles/lab.css`, lines 25–40: hover positions of the gradient block are fixed pixel values, so they only line up with this font and text size.
-- [ ] `styles/lab.css`, line 5: `.animated-nav{}` is an empty rule (only a comment inside).
-- [ ] `components/lab/menus/Content.js`, lines 1–9: eight icons are imported and never used.
+- [x] `components/lab/menus/AnimatedNav.js`, line 6: `nav` is read from `content` but only used in commented-out code.
+- [x] `components/lab/menus/AnimatedNav.js`, line 26: fixed width `w-[500px]` with centring; at 375px "Home" is cut off on the left and cannot be scrolled to.
+- [x] `styles/lab.css`, lines 25–40: hover positions of the gradient block are fixed pixel values, so they only line up with this font and text size.
+- [x] `styles/lab.css`, line 5: `.animated-nav{}` is an empty rule (only a comment inside).
+- [x] `components/lab/menus/Content.js`, lines 1–9: eight icons are imported and never used.
 
 ### Underline menu (`/css-lab/underline-menu`)
-- [ ] `components/lab/menus/AnimatedNav2.js`, line 7: link text `#333` on a black bar, so the links are almost invisible until hover.
-- [ ] `components/lab/menus/AnimatedNav2.js`, line 7: at 375px the menu is wider than the screen and the left side is cut off.
+- [x] `components/lab/menus/AnimatedNav2.js`, line 7: link text `#333` on a black bar, so the links are almost invisible until hover.
+- [x] `components/lab/menus/AnimatedNav2.js`, line 7: at 375px the menu is wider than the screen and the left side is cut off.
 
 ### Dropdown select (`/css-lab/dropdown-select`)
 - [ ] `components/lab/menus/Dropdown.js`, line 1: `useRef` is imported and never used.
@@ -30,10 +31,10 @@ Line numbers are in the copied files (they match the originals unless a note say
 - [ ] `components/lab/menus/Dropdown.js`, line 40: the opener is a `div`, so it cannot be opened with the keyboard.
 
 ### Dropdown button (`/css-lab/dropdown-button`)
-- [ ] `components/lab/menus/Dropdown2.js`, lines 26–28: `<a href="">` reloads the page when an item is clicked.
-- [ ] `components/lab/menus/Dropdown2.js`, line 22: the opener is a `div`, so it cannot be opened with the keyboard.
-- [ ] `styles/lab.css`, line 301 (old `globals.css` line 510): typo `inline-black`, so this line is ignored.
-- [ ] `styles/lab.css`, line 294: `.box{}` is an empty rule.
+- [x] `components/lab/menus/Dropdown2.js`, lines 26–28: `<a href="">` reloads the page when an item is clicked.
+- [x] `components/lab/menus/Dropdown2.js`, line 22: the opener is a `div`, so it cannot be opened with the keyboard.
+- [x] `styles/lab.css`, line 301 (old `globals.css` line 510): typo `inline-black`, so this line is ignored.
+- [x] `styles/lab.css`, line 294: `.box{}` is an empty rule.
 
 ### Mega menu (`/css-lab/mega-menu`)
 - [ ] `components/lab/menus/NavLinks.js`, lines 17, 41, 78: menu headings are `<h1>`, so the page has many `h1` elements.

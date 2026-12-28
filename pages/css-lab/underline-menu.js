@@ -5,7 +5,7 @@ import AnimatedNav2 from "../../components/lab/menus/AnimatedNav2";
 export default function UnderlineMenuPage() {
   return (
     <LabPage slug="underline-menu">
-      <section className='min-h-screen top-[12rem] bg-slate-900'>
+      <section className='min-h-screen bg-slate-900'>
        <div className='pt-[3.5rem]'>
        <AnimatedNav2/>
        </div>

@@ -1,76 +1,46 @@
-/* CSS Lab: rules copied UNCHANGED from my 2023 portfolio (old-designs/styles/globals.css).
-   Group 1 (menus and dropdowns) = old lines 213-581. Group 2 = old lines 42-47 (limited) and 58-212. Group 3 = old lines 51-54. Do not edit. */
+/* CSS Lab: rules copied from my 2023 portfolio (old-designs/styles/globals.css).
+   Group 1 (menus and dropdowns) = old lines 213-581. Group 2 = old lines 42-47 (limited) and 58-212. Group 3 = old lines 51-54.
+   Rules marked "Fixed in 2026" were changed to fix bugs (see MY-FIXES.md). */
 
 /* animated navbars */
-.animated-nav{
-  /* position:relative; */
-}
-/* .animated-nav:hover .animated-nav-span {
-  left: 0px;
-} */
-
-/* .animated-nav:hover .animated-nav-span {
-  left: 0px;
-}
-
- */
+/* Gradient menu. Fixed in 2026: five equal links, so the gradient block moves in percent
+   and the menu can shrink on a phone; keyboard focus moves the block like hover. */
  .animated-nav a{
   position:relative;
   display:inline-block;
+  flex:1;
+  text-align:center;
   font-size:1em;
   color:#fff;
-  padding:0 23px;
   z-index:1;
  }
- .animated-nav a:nth-child(1):hover~span{
+ .animated-nav a:nth-child(1):is(:hover,:focus-visible)~span{
   left:0;
  }
- .animated-nav a:nth-child(2):hover~span{
-  left:95px;
+ .animated-nav a:nth-child(2):is(:hover,:focus-visible)~span{
+  left:20%;
  }
- .animated-nav a:nth-child(3):hover~span{
-  left:189px;
+ .animated-nav a:nth-child(3):is(:hover,:focus-visible)~span{
+  left:40%;
  }
- .animated-nav a:nth-child(4):hover~span{
-  left:290px;
+ .animated-nav a:nth-child(4):is(:hover,:focus-visible)~span{
+  left:60%;
  }
- .animated-nav a:nth-child(5):hover~span{
-  left:400px;
-  
+ .animated-nav a:nth-child(5):is(:hover,:focus-visible)~span{
+  left:80%;
  }
-
- /* .animated-nav > a.active:hover ~ .animated-nav-span,
- .animated-nav > a:hover:not(.active) ~ .animated-nav-span {
-   left: 95px;
-   
- }
-.animated-nav > a:hover[data-index="0"] ~ .animated-nav-span {
-  left: 0px;
-}
-
-.animated-nav > a:hover[data-index="1"] ~ .animated-nav-span {
-  left: 95px;
-}
-
-.animated-nav > a:hover[data-index="2"] ~ .animated-nav-span {
-  left: 190px;
-}
-
-.animated-nav > a:hover[data-index="3"] ~ .animated-nav-span {
-  left: 298px;
-} */
-
-
 .animated-nav span{
   position:absolute;
   top:0;
   left:0;
-  width:95px;
+  width:20%;
   height:100%;
   background:linear-gradient(45deg,#2e3192,#1bffff);
   border-radius:8px;
   transition: left 0.3s ease-in-out;
-  
+}
+@media (max-width: 400px){
+  .animated-nav a{ font-size:.875em; }
 }
 .animated-nav2{
   z-index:0;
@@ -83,7 +53,11 @@
   margin-right:4px;
 
 }
-.animated-nav2 a:hover{
+/* Fixed in 2026: smaller gaps on a phone, so the links wrap onto two short lines. */
+@media (max-width: 480px){
+  .animated-nav2 a{ padding:6px 12px; margin-right:0; }
+}
+.animated-nav2 a:is(:hover,:focus-visible){
   color:#0ef;
 }
 .animated-nav2 a span{
@@ -99,7 +73,8 @@
   transition:.5s;
   opacity:0;
 }
-.animated-nav2 a:hover span {
+/* Fixed in 2026: keyboard focus shows the underline too. */
+.animated-nav2 a:is(:hover,:focus-visible) span {
   transform:scale(1) translateY(0);
   opacity:1;
 }
@@ -291,14 +266,10 @@
   font-size:25px;
   margin-right:12px;
 }
-.box{
-
- 
-}
 .dropdown .left-icon,.dropdown .right-icon{
   position:relative;
   top:2px;
-  display:inline-black;
+  display:inline-block;
   width:15px;
   height:5px;
   background:#fff;
@@ -351,7 +322,7 @@
 .dropdown.active .items a{
   left:0;
 }
-.dropdown .items a:hover{
+.dropdown .items a:is(:hover,:focus-visible){
   color:#fff;
 }
 .dropdown .items a span{
@@ -367,7 +338,7 @@
   transform-origin:right;
   transition:.5s;
 }
-.dropdown .items a:hover span{
+.dropdown .items a:is(:hover,:focus-visible) span{
   transform:rotate(0deg);
 }
 
