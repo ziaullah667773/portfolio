@@ -10,10 +10,10 @@ export const lab = {
 
 export const designs = [
   // Group 1: menus and dropdowns
-  { slug: "icon-menu", name: "Icon menu", text: "A menu bar where a round marker moves to the icon you click.", ready: false },
+  { slug: "icon-menu", name: "Icon menu", text: "A menu bar where a round marker moves to the icon you click.", ready: true },
   { slug: "gradient-menu", name: "Gradient menu", text: "A gradient block slides behind the link under your mouse.", ready: false },
   { slug: "underline-menu", name: "Underline menu", text: "Links get a glowing underline when you point at them.", ready: false },
-  { slug: "dropdown-select", name: "Dropdown select", text: "A select box whose options drop down one by one.", ready: false },
+  { slug: "dropdown-select", name: "Dropdown select", text: "A select box whose options drop down one by one.", ready: true },
   { slug: "dropdown-button", name: "Dropdown button", text: "A button whose arrow turns and whose items slide in.", ready: false },
   { slug: "mega-menu", name: "Mega menu", text: "A large menu with link groups, open on hover on desktop and on tap on mobile.", ready: false },
   // Group 2: sign-in pages

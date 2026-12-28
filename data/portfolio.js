@@ -13,9 +13,9 @@ export const profile = {
   // Path to the CV file, for example "/cv.pdf". The "Download CV" button only shows when this is not empty.
   cv: "",
   // The live address of the site, used for sharing links (Open Graph).
-  siteUrl: "https://portfolios-azure.vercel.app",
+  siteUrl: "https://zia-ullah.vercel.app",
   // true = show a "CSS Lab" card at the end of the Projects section on the home page.
-  showLab: false,
+  showLab: true,
 };
 
 export const about = [
