@@ -1,5 +1,5 @@
 /* CSS Lab: rules copied UNCHANGED from my 2023 portfolio (old-designs/styles/globals.css).
-   Group 1 (menus and dropdowns) = old lines 213-581. Group 2 = old lines 42-47 (limited) and 58-212. Do not edit. */
+   Group 1 (menus and dropdowns) = old lines 213-581. Group 2 = old lines 42-47 (limited) and 58-212. Group 3 = old lines 51-54. Do not edit. */
 
 /* animated navbars */
 .animated-nav{
@@ -373,10 +373,10 @@
 
 /* ==== Group 2 (sign-in pages) ==== */
 /* Old lines 42-47, LIMITED to the lab pages: only the two selectors changed (see report). */
-:where(.lab-stage) input, :where(.lab-stage) textarea{
+:where(.lab-stage, .ReactModalPortal) input, :where(.lab-stage, .ReactModalPortal) textarea{
 @apply bg-gray-700 outline-none rounded-lg p-3
 }
-:where(.lab-stage) ::placeholder{
+:where(.lab-stage, .ReactModalPortal) ::placeholder{
  @apply text-lg
 }
 
@@ -537,6 +537,12 @@
   }
 }
 
+/* ---- Group 3 (school dashboard, light portfolio): old lines 51-54 ---- */
+.btn {
+    @apply py-2 px-9 border-2 rounded-md
+     border-dark_primary rounded-br-3xl font-medium;
+  }
+
 /* ---- Added in 2026, not part of the 2023 designs ----
    The stage around each design page. It brings back the old site's base text
    (Tailwind default font, 16px, line-height 1.5), because the 2023 rules use em
@@ -545,4 +551,17 @@
   font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   font-size: 16px;
   line-height: 1.5;
+}
+/* The old site had no font-sans (its fontFamily replaced the default), so font-sans used the
+   default font. Here font-sans is the site font (Figtree), so inside the lab it inherits again. */
+.lab-stage .font-sans {
+  font-family: inherit;
+}
+/* react-modal (school dashboard) draws its box at the end of <body>, outside .lab-stage,
+   so it gets the same base text, and black text like the old site. */
+.ReactModalPortal {
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-size: 16px;
+  line-height: 1.5;
+  color: #000;
 }

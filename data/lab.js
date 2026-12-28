@@ -20,8 +20,8 @@ export const designs = [
   { slug: "sunset-sign-in", name: "Sunset sign-in", text: "A blurred sign-in box over a sunset gradient that slides to a sign-up form.", ready: false },
   { slug: "glass-sign-in", name: "Glass sign-in", text: "A glass sign-in box that opens from the Login button, next to a typing text effect.", ready: false },
   // Group 3: full pages
-  { slug: "school-dashboard", name: "School dashboard", text: "A dashboard for a school management system.", ready: false },
-  { slug: "light-portfolio", name: "Light portfolio", text: "A light portfolio page.", ready: false },
+  { slug: "school-dashboard", name: "School dashboard", text: "A school dashboard with a student table, a search box and an Add Student form that opens in a pop-up.", ready: false },
+  { slug: "light-portfolio", name: "Light portfolio", text: "A light portfolio page with a pop-up icon menu, a hero that slides in, and service cards that blur on hover.", ready: false },
 ];
 
 // Find one design by its slug (used by each design page).

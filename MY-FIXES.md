@@ -74,3 +74,46 @@ Line numbers are in the copied files (they match the originals unless a note say
 - [ ] `components/lab/signin/Design02.js`, lines 69 and 77: fixed widths 500px + 400px side by side; below about 920px the black box is cut off on the left and "I'm a" breaks onto two lines.
 - [ ] `components/lab/signin/Nav4.js`, lines 6–18: the Login button listener is never removed (no cleanup).
 - [ ] `components/lab/signin/Nav4.js`, line 20: fixed `px-[100px]`; at 375px the links overflow and the Login button overlaps "Logo".
+
+## Group 3: full pages
+
+### School dashboard (`/css-lab/school-dashboard`)
+Note: in `Students.js` the unused `react-data-table-component` import (old line 3) was removed, so every line below it is 1 lower than in the original.
+- [ ] `components/lab/school/Students.js`, lines 195 and 273–277: `records` starts as the `data` array, and the filter checks `includes(records)` with that array, so the table shows no students when the page opens. Rows only appear after you type in the search box.
+- [ ] `components/lab/school/Students.js`, line 230: the search box puts a text string into `records`, the state that holds the list of students.
+- [ ] `components/lab/school/Students.js`, lines 275–276: the names are lowercased but the typed text is not, so a search with a capital letter (for example "S") finds nothing.
+- [ ] `components/lab/school/Students.js`, line 279: `item={item}` on `<tr>` is not a real HTML attribute; it ends up in the page as `item="[object Object]"`.
+- [ ] `components/lab/school/Students.js`, lines 215–224: `handleAddStudent` is never called, so the Add Student form cannot add anyone; line 217 would also give every new student the same id (`data.length + 1`).
+- [ ] `components/lab/school/Students.js`, line 298: the form has no submit button and no submit handler.
+- [ ] `components/lab/school/Students.js`, line 292: `Modal.setAppElement` is never called, so react-modal warns in the console and screen readers still see the page behind the pop-up.
+- [ ] `components/lab/school/Students.js`, lines 315, 338, 361, 384: `class=` is used in JSX instead of `className=` (console warning).
+- [ ] `components/lab/school/Students.js`, lines 323, 346, 369, 392: `for=` is used in JSX instead of `htmlFor=` (console warning).
+- [ ] `components/lab/school/Students.js`, lines 318, 341, 364, 387: all 44 inputs share the id `floating_outlined`, so every label points to the first input.
+- [ ] `components/lab/school/Students.js`, lines 152–154 and 178: input types `"text area"` and `"select"` do not exist, so Address, Province, City and Status are plain text boxes.
+- [ ] `components/lab/school/Students.js`, lines 405–408: the close icon is an SVG with `onClick`, not a button, so the pop-up cannot be closed with the keyboard (only Esc works).
+- [ ] `components/lab/school/Students.js`, line 299: `grid-cols-4` with `gap-[8rem]` squeezes the fields at 375px; the labels break and the fourth column is cut off.
+- [ ] `components/lab/school/Nav2.js`, line 9: the fixed menu sits over the top of the student list and covers the search box and the Add Student button.
+- [ ] `components/lab/school/Nav2.js`, line 9: the menu is one row that never wraps; at 375px most links are off the right edge and cannot be reached.
+- [ ] `components/lab/school/Nav2.js`, line 12: `${i===active&&"..."}` puts the word `false` into the class list of every link that is not active.
+- [ ] `components/lab/school/Content.js`, lines 15–43: eight menu items link to `#home`, so they all go back to the top.
+- [ ] `components/lab/school/Layout2.js`, line 10: `dark:bg-slate-00` is not a real Tailwind colour, so no class is made.
+
+### Light portfolio (`/css-lab/light-portfolio`)
+Note: in `Hero.js` the unused `import "animate.css"` (old line 4) was removed, so every line below it is 1 lower than in the original.
+- [ ] `components/lab/portfolio/Hero.js`, lines 15 and 24: `trasition` instead of `transition`, so the fade-up timing is ignored and framer-motion warns that it cannot animate "trasition".
+- [ ] `components/lab/portfolio/Hero.js`, line 25: `straggerChildren` instead of `staggerChildren`; line 22: the variable is named `stragger`.
+- [ ] `components/lab/portfolio/Hero.js`, line 2: imports `Content`, which `Content.js` does not export (it is `undefined`).
+- [ ] `components/lab/portfolio/Hero.js`, lines 1 and 3: `useState` and `Image` are imported but not used.
+- [ ] `components/lab/portfolio/Hero.js`, line 34: `exit={{opacity:0}}` does nothing without `AnimatePresence`.
+- [ ] `components/lab/portfolio/Hero.js`, line 62: `z-[]` is an empty value, so no class is made.
+- [ ] `components/lab/portfolio/Hero.js`, line 38: "ZIA" in `#EAF2F2` on the light blue panel is very hard to read.
+- [ ] `components/lab/portfolio/Hero.js`, line 38: `right-[-14%]` pushes the rotated name past the right edge; at 375px the page is 5px wider than the screen.
+- [ ] `components/lab/portfolio/Hero.js`, line 64 and `components/lab/portfolio/Hireme.js`, line 14: the photos have `alt=""`.
+- [ ] `components/lab/portfolio/Hireme.js`, line 10: `text-bold` is not a Tailwind class (`font-bold` is), so "Hire Me" is not bold.
+- [ ] `components/lab/portfolio/Hireme.js`, line 16: `loading-7` is not a Tailwind class (typo for `leading-7`).
+- [ ] `components/lab/portfolio/Hero.js`, `Hireme.js`, `Services.js`: the fonts Poppins and Paprika are never loaded, so the headings show in the browser's default serif font.
+- [ ] `components/lab/portfolio/Nav1.js`, line 87: the menu opener is a `div`, so it cannot be opened with the keyboard.
+- [ ] `components/lab/portfolio/Nav1.js`, line 93: the menu links are icons only, with no text or label for screen readers.
+- [ ] `components/lab/portfolio/Nav1.js`, line 93: `${i===active&&'...'}` puts the word `false` into the class list of every link that is not active.
+- [ ] `components/lab/portfolio/Content.js`, lines 15, 23 and 27: the menu links to `#skills`, `#projects` and `#contact`, but the page has no such sections.
+- [ ] `components/lab/portfolio/Nav1.js`, lines 1–75: the old version of the menu is left in the file as commented-out code.
