@@ -8,6 +8,8 @@ export const profile = {
   intro: "I manage fashion shops on TikTok Shop and Shopee, and I help build the websites and software that run them.",
   location: "Kuala Lumpur, Malaysia",
   email: "ziaullah667773@gmail.com",
+  phone: "+60 11-6876 2461",
+  phoneLink: "tel:+601168762461",
   linkedin: "https://www.linkedin.com/in/zia-ullah-981351118/",
   github: "https://github.com/ziaullah667773",
   // Path to the CV file, for example "/cv.pdf". The "Download CV" button only shows when this is not empty.
